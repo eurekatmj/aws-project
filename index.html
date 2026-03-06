@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AWS Cloud Architecture Demo</title>
+
+<style>
+
+*{
+box-sizing:border-box;
+}
+
+body{
+margin:0;
+font-family:Arial;
+background:#f5f7fb;
+}
+
+/* HEADER */
+
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 5%;
+background:#232f3e;
+color:white;
+flex-wrap:wrap;
+}
+
+nav a{
+color:white;
+margin-left:20px;
+text-decoration:none;
+}
+
+/* HERO SECTION */
+
+.hero{
+text-align:center;
+padding:120px 20px;
+color:white;
+background:linear-gradient(-45deg,#ff9900,#ff6600,#232f3e,#1a2533);
+background-size:400% 400%;
+animation:gradientMove 10s ease infinite;
+position:relative;
+overflow:hidden;
+}
+
+.hero h1{
+font-size:42px;
+text-shadow:0 0 15px rgba(0,0,0,0.4);
+}
+
+.hero p{
+font-size:18px;
+}
+
+/* CLOUD EFFECT */
+
+.hero::before{
+content:"";
+position:absolute;
+top:0;
+left:0;
+width:200%;
+height:200%;
+background:radial-gradient(circle, rgba(255,255,255,0.15) 2px, transparent 3px);
+background-size:120px 120px;
+animation:cloudMove 40s linear infinite;
+}
+
+@keyframes gradientMove{
+
+0%{background-position:0% 50%}
+50%{background-position:100% 50%}
+100%{background-position:0% 50%}
+
+}
+
+@keyframes cloudMove{
+
+0%{transform:translateX(0)}
+100%{transform:translateX(-500px)}
+
+}
+
+/* SERVICES */
+
+.services{
+padding:60px 20px;
+text-align:center;
+}
+
+.service-grid{
+max-width:1200px;
+margin:auto;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+margin-top:30px;
+}
+
+.card{
+background:white;
+padding:30px;
+border-radius:10px;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-6px);
+}
+
+/* ARCHITECTURE */
+
+.arch{
+padding:60px 20px;
+text-align:center;
+background:white;
+}
+
+.diagram{
+display:flex;
+justify-content:center;
+align-items:center;
+flex-wrap:wrap;
+gap:20px;
+margin-top:40px;
+}
+
+.box{
+background:#232f3e;
+color:white;
+padding:20px;
+border-radius:10px;
+width:160px;
+text-align:center;
+animation:float 3s ease-in-out infinite;
+}
+
+.arrow{
+font-size:30px;
+}
+
+@keyframes float{
+
+0%{transform:translateY(0)}
+50%{transform:translateY(-10px)}
+100%{transform:translateY(0)}
+
+}
+
+/* FOOTER */
+
+footer{
+background:#232f3e;
+color:white;
+text-align:center;
+padding:20px;
+margin-top:40px;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+header{
+flex-direction:column;
+align-items:flex-start;
+}
+
+.hero h1{
+font-size:28px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h2>AWS Cloud Demo</h2>
+
+<nav>
+<a href="#">Home</a>
+<a href="#">Services</a>
+<a href="#">Architecture</a>
+</nav>
+
+</header>
+
+
+<section class="hero">
+
+<h1>Amazon Web Services</h1>
+
+<p>Scalable and Secure Cloud Infrastructure</p>
+
+</section>
+
+
+<section class="services">
+
+<h2>AWS Core Services</h2>
+
+<div class="service-grid">
+
+<div class="card">
+<h3>EC2</h3>
+<p>Virtual servers used to run applications in the cloud.</p>
+</div>
+
+<div class="card">
+<h3>S3</h3>
+<p>Highly scalable object storage service.</p>
+</div>
+
+<div class="card">
+<h3>RDS</h3>
+<p>Managed relational database service.</p>
+</div>
+
+<div class="card">
+<h3>VPC</h3>
+<p>Secure isolated virtual network.</p>
+</div>
+
+<div class="card">
+<h3>Load Balancer</h3>
+<p>Distributes incoming traffic across multiple servers.</p>
+</div>
+
+<div class="card">
+<h3>NAT Gateway</h3>
+<p>Allows private subnet instances to access internet.</p>
+</div>
+
+</div>
+
+</section>
+
+
+<section class="arch">
+
+<h2>Sample AWS Architecture</h2>
+
+<p>
+Users send requests through a load balancer which distributes traffic to EC2 servers inside a VPC.
+The application stores data in a managed database like RDS.
+</p>
+
+<div class="diagram">
+
+<div class="box">Users</div>
+
+<div class="arrow">➡</div>
+
+<div class="box">Load Balancer</div>
+
+<div class="arrow">➡</div>
+
+<div class="box">EC2 Servers</div>
+
+<div class="arrow">➡</div>
+
+<div class="box">RDS Database</div>
+
+</div>
+
+</section>
+
+
+<footer>
+
+<p>AWS Cloud Architecture Demo Project</p>
+
+</footer>
+
+</body>
+
+</html>
