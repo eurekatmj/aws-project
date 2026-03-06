@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>AWS Cloud Architecture Demo</title>
+<title>AWS Cloud Demo</title>
 
 <style>
 
@@ -15,8 +15,8 @@ box-sizing:border-box;
 
 body{
 margin:0;
-font-family:Arial, sans-serif;
-background:#0f172a;
+font-family:Arial;
+background:#0b1120;
 color:white;
 scroll-behavior:smooth;
 }
@@ -45,13 +45,13 @@ cursor:pointer;
 .hero{
 text-align:center;
 padding:120px 20px;
-background:linear-gradient(-45deg,#ff9900,#ff6600,#232f3e,#1a2533);
+background:linear-gradient(-45deg,#ff9900,#ff6600,#1e293b,#020617);
 background-size:400% 400%;
-animation:gradientMove 10s ease infinite;
+animation:gradientMove 10s infinite;
 }
 
 .hero h1{
-font-size:42px;
+font-size:40px;
 }
 
 .hero p{
@@ -85,7 +85,7 @@ margin:auto;
 
 .card{
 background:#1e293b;
-border-radius:12px;
+border-radius:10px;
 overflow:hidden;
 cursor:pointer;
 transition:0.3s;
@@ -96,27 +96,30 @@ box-shadow:0 8px 20px rgba(0,0,0,0.5);
 transform:translateY(-8px);
 }
 
-/* TOP COLOR BAR */
+/* COLOUR BAR HEADER */
 
-.topbar{
-height:8px;
-background:#ff9900;
+.card-header{
+padding:12px;
+font-weight:bold;
+text-align:center;
+color:white;
 }
+
+/* DIFFERENT COLORS */
+
+.ec2{background:#ff9900;}
+.s3{background:#16a34a;}
+.rds{background:#3b82f6;}
+.vpc{background:#a855f7;}
+.lb{background:#ef4444;}
+.nat{background:#f97316;}
 
 .card-content{
-padding:25px;
-}
-
-.card h3{
-margin-top:0;
-color:#ff9900;
-}
-
-.card p{
+padding:20px;
 color:#cbd5e1;
 }
 
-/* DETAIL BOX */
+/* DETAILS BOX */
 
 .details{
 display:none;
@@ -197,11 +200,9 @@ align-items:flex-start;
 <h2>AWS Cloud Demo</h2>
 
 <nav>
-
 <a onclick="scrollToSection('home')">Home</a>
 <a onclick="scrollToSection('services')">Services</a>
 <a onclick="scrollToSection('architecture')">Architecture</a>
-
 </nav>
 
 </header>
@@ -210,8 +211,7 @@ align-items:flex-start;
 <section class="hero" id="home">
 
 <h1>Amazon Web Services</h1>
-
-<p>Scalable and Secure Cloud Infrastructure</p>
+<p>Scalable Cloud Infrastructure Platform</p>
 
 </section>
 
@@ -223,51 +223,33 @@ align-items:flex-start;
 <div class="service-grid">
 
 <div class="card" onclick="showDetail('ec2')">
-<div class="topbar"></div>
-<div class="card-content">
-<h3>EC2</h3>
-<p>Virtual servers used to run applications.</p>
-</div>
+<div class="card-header ec2">EC2</div>
+<div class="card-content">Elastic Compute Cloud</div>
 </div>
 
 <div class="card" onclick="showDetail('s3')">
-<div class="topbar"></div>
-<div class="card-content">
-<h3>S3</h3>
-<p>Highly scalable object storage service.</p>
-</div>
+<div class="card-header s3">S3</div>
+<div class="card-content">Simple Storage Service</div>
 </div>
 
 <div class="card" onclick="showDetail('rds')">
-<div class="topbar"></div>
-<div class="card-content">
-<h3>RDS</h3>
-<p>Managed relational database service.</p>
-</div>
+<div class="card-header rds">RDS</div>
+<div class="card-content">Relational Database Service</div>
 </div>
 
 <div class="card" onclick="showDetail('vpc')">
-<div class="topbar"></div>
-<div class="card-content">
-<h3>VPC</h3>
-<p>Secure isolated virtual network.</p>
-</div>
+<div class="card-header vpc">VPC</div>
+<div class="card-content">Virtual Private Cloud</div>
 </div>
 
 <div class="card" onclick="showDetail('lb')">
-<div class="topbar"></div>
-<div class="card-content">
-<h3>Load Balancer</h3>
-<p>Distributes incoming traffic across servers.</p>
-</div>
+<div class="card-header lb">Load Balancer</div>
+<div class="card-content">Traffic Distribution</div>
 </div>
 
 <div class="card" onclick="showDetail('nat')">
-<div class="topbar"></div>
-<div class="card-content">
-<h3>NAT Gateway</h3>
-<p>Private subnet internet access.</p>
-</div>
+<div class="card-header nat">NAT Gateway</div>
+<div class="card-content">Private Internet Access</div>
 </div>
 
 </div>
@@ -294,11 +276,11 @@ align-items:flex-start;
 
 <div class="arrow">➡</div>
 
-<div class="box">EC2 Servers</div>
+<div class="box">EC2</div>
 
 <div class="arrow">➡</div>
 
-<div class="box">RDS Database</div>
+<div class="box">RDS</div>
 
 </div>
 
@@ -324,73 +306,67 @@ behavior:"smooth"
 
 const services={
 
-ec2:`
-EC2 (Elastic Compute Cloud)
+ec2:`EC2 (Elastic Compute Cloud)
 
 What is EC2?
-EC2 provides scalable virtual servers in AWS.
+Virtual servers in AWS.
 
 Function:
-Runs applications and backend services.
+Runs applications and websites.
 
 Usage:
-Used for hosting websites and scalable applications.
+Hosting web apps, APIs and backend services.
 `,
 
-s3:`
-S3 (Simple Storage Service)
+s3:`S3 (Simple Storage Service)
 
 What is S3?
-Object storage service for storing files.
+Object storage for files.
 
 Function:
-Highly scalable storage system.
+Stores images, backups and data.
 
 Usage:
-Used for backups, images, videos and static websites.
+Used for file storage and static websites.
 `,
 
-rds:`
-RDS (Relational Database Service)
+rds:`RDS (Relational Database Service)
 
 What is RDS?
 Managed relational database.
 
 Function:
-AWS manages backups and scaling.
+Automates database maintenance.
 
 Usage:
-Used for MySQL, PostgreSQL and SQL databases.
+Used for MySQL, PostgreSQL etc.
 `,
 
-vpc:`
-VPC (Virtual Private Cloud)
+vpc:`VPC (Virtual Private Cloud)
 
 What is VPC?
-Virtual network inside AWS.
+Private network inside AWS.
 
 Function:
-Provides isolated networking.
+Provides network isolation.
 
 Usage:
-Used for building secure cloud architectures.
+Used to design secure cloud architectures.
 `,
 
-lb:`
-Load Balancer
+lb:`Load Balancer
 
 What is Load Balancer?
 Distributes traffic across servers.
 
 Function:
-Improves reliability.
+Improves availability.
 
 Usage:
-Used in scalable applications.
+Used in scalable web applications.
 `,
 
-nat:`
-NAT Gateway
+nat:`NAT Gateway
 
 What is NAT Gateway?
 Allows private instances to access internet.
@@ -399,7 +375,7 @@ Function:
 Provides outbound connectivity.
 
 Usage:
-Used for software updates and downloads.
+Used for updates and downloads.
 `
 
 };
